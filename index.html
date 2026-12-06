@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@700;900&display=swap" rel="stylesheet">
   <script>(function(){try{var l=localStorage.getItem('ham-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}})();</script>
   <style>
-    :root{--bg:#eeeeee;--surface:#ffffff;--surface2:#f7f8fa;--teal:#38a3a5;--teal-d:#2b8284;--teal-s:#ddf1f1;--navy:#081d53;--muted:#6b6f7d;--line:#e3e5ea;--sun:#ffd166;--coral:#ff8a7a;--lilac:#c9b8ff;--mint:#c7ece4;--sky:#cfe3ff;--sh-card:0 12px 32px rgba(8,29,83,.08);--sh-float:0 20px 48px -6px rgba(8,29,83,.18);--wm:"Estedad","Sahel","Vazirmatn",sans-serif;--max:1240px}
+    :root{--bg:#eeeeee;--surface:#ffffff;--surface2:#f7f8fa;--teal:#38a3a5;--teal-d:#276f71;--teal-s:#ddf1f1;--navy:#081d53;--muted:#6b6f7d;--line:#e3e5ea;--amber:#f2a51c;--card:#fafaf8;--sun:#ffd166;--coral:#ff8a7a;--lilac:#c9b8ff;--mint:#c7ece4;--sky:#cfe3ff;--sh-card:0 12px 32px rgba(8,29,83,.08);--sh-float:0 20px 48px -6px rgba(8,29,83,.18);--wm:"Estedad","Sahel","Vazirmatn",sans-serif;--max:1240px}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
     body{margin:0;background:var(--bg);color:var(--navy);font-family:"Vazirmatn",system-ui,sans-serif;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -34,7 +34,8 @@
     .btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(8,29,83,.35)}
     .btn:hover .arr{transform:translateX(-4px)}
     html[dir=ltr] .btn:hover .arr{transform:scaleX(-1) translateX(-4px)}
-    .btn-primary{background:var(--teal);color:#fff}
+    .btn-primary{background:var(--amber);color:var(--navy)}
+    :is(.brand,.nav a,.btn,.lang):focus-visible{outline:3px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff}
     .btn-dark{background:var(--navy);color:#fff}
     .btn-secondary{background:#fff;color:var(--navy);border-color:var(--navy)}
     .btn-ghost-light{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.5)}
@@ -46,13 +47,13 @@
     .site-header{position:sticky;top:0;z-index:50;padding:20px 0 8px}
     .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:999px;padding:10px 12px;padding-inline-start:22px;box-shadow:var(--sh-card)}
     .brand{display:flex;align-items:center;gap:10px}
-    .logo-blob{width:40px;height:40px;border-radius:14px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--wm);font-weight:900;font-size:18px;transition:transform .3s ease}
-    .brand:hover .logo-blob{transform:rotate(-10deg) scale(1.05)}
-    .wm{display:inline-flex;align-items:baseline;font-family:var(--wm);font-weight:900;font-size:30px;line-height:1.2;color:var(--navy)}
-    .wm-suf{display:inline-grid;color:var(--teal);overflow:hidden;height:1.3em}
-    .wm-suf>span{grid-area:1/1;transform:translateY(110%);opacity:0;transition:transform .45s cubic-bezier(.65,0,.35,1),opacity .45s ease}
+    .wm{display:inline-flex;align-items:baseline;gap:8px;font-family:"Sahel","Vazirmatn",system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1.35;color:var(--navy);white-space:nowrap}
+    .wm-base{color:var(--teal)}
+    .wm-suf{display:inline-grid;overflow:hidden}
+    .wm-suf>span{grid-area:1/1;transform:translateY(-110%);opacity:0}
+    .wm-suf>span.on,.wm-suf>span.out{transition:transform .45s cubic-bezier(.65,0,.35,1),opacity .45s ease}
     .wm-suf>span.on{transform:none;opacity:1}
-    .wm-suf>span.out{transform:translateY(-110%);opacity:0}
+    .wm-suf>span.out{transform:translateY(110%);opacity:0}
     .nav{display:flex;gap:34px;font-weight:600}
     .nav a{position:relative}
     .nav a::after{content:"";position:absolute;inset-inline:0;bottom:-4px;height:2px;background:var(--teal);border-radius:2px;transform:scaleX(0);transition:transform .25s ease}
@@ -69,6 +70,7 @@
     .wm-line{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
     .tagline{display:inline-grid;color:var(--teal-d);font-weight:500;font-size:17px}
     .tagline>span{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+    .tagline>span:not(.on){visibility:hidden}
     .tagline>span.on{opacity:1;transform:none}
     h1{font-size:clamp(36px,4.4vw,64px);font-weight:900;line-height:1.3;letter-spacing:-.01em}
     html[lang=en] h1{line-height:1.12;letter-spacing:-.02em}
@@ -152,7 +154,7 @@
     .m-raz .a{background:var(--navy)}.m-raz .b{background:var(--sky)}
     .m-dast .a{background:var(--coral)}.m-dast .b{background:var(--teal)}
     .illo .spk{position:absolute;width:36px;height:36px;bottom:10%;left:12%;color:var(--navy);animation:twinkle 6s linear infinite}
-    .card{background:#fff;border-radius:22px;box-shadow:var(--sh-card)}
+    .card{background:var(--card);border-radius:22px;box-shadow:var(--sh-card)}
     .mini{position:relative;width:min(380px,72%);padding:20px;display:grid;gap:10px}
     .mini.dark{background:var(--navy);color:#fff}
     .mini-title{font-size:16px;font-weight:700}
@@ -235,7 +237,7 @@
     .tr-copy .big{font-size:26px;font-weight:700;color:var(--teal-d);line-height:1.6}
     /* pricing */
     .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:center}
-    .plan{background:#fff;border:1px solid var(--line);border-radius:36px;padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--sh-card);transition:transform .25s ease,box-shadow .25s ease}
+    .plan{background:var(--card);border:1px solid var(--line);border-radius:36px;padding:32px;display:flex;flex-direction:column;gap:18px;box-shadow:var(--sh-card);transition:transform .25s ease,box-shadow .25s ease}
     .plan:hover{transform:translateY(-6px);box-shadow:var(--sh-float)}
     .plan.hi{border:3px solid var(--teal);box-shadow:var(--sh-float)}
     .plan .ptop h3{font-size:26px;font-weight:700;line-height:1.4}
@@ -276,7 +278,7 @@
     footer{background:var(--navy);color:#fff;border-radius:56px 56px 0 0;padding:72px 0 36px;margin-top:40px}
     .ftop{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
     .fbrand{max-width:420px;display:grid;gap:14px}
-    .fbrand .wm{color:#fff;font-size:40px}
+    .fbrand .wm{font-size:40px}
     .fbrand p{color:rgba(255,255,255,.7)}
     .fcols{display:flex;gap:24px;flex-wrap:wrap}
     .fcol{width:200px;display:grid;gap:12px;align-content:start}
@@ -325,7 +327,7 @@
     }
     @media (max-width:760px){
       .wrap{width:calc(100% - 28px)}
-      .bar{padding-inline-start:14px}
+      .bar{padding-inline-start:14px;gap:12px}
       .site-header .btn{display:none}
       .wm{font-size:24px}
       .hero-visual{transform:scale(.5);margin:-20px 0 -390px}
@@ -339,7 +341,11 @@
       .mod-tag,.tr-copy .big,.f-role{font-size:20px}
       .cta{border-radius:32px;padding:56px 20px}
       footer{border-radius:32px 32px 0 0}
-      .ctas .btn{width:100%;justify-content:center}
+      .ctas{width:100%}
+      .ctas .btn{width:100%;justify-content:center;white-space:normal;text-align:center}
+    }
+    @media (max-width:380px){
+      .hero-visual{transform:scale(.42);margin-bottom:-452px}
     }
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;transition:none!important}
@@ -355,10 +361,9 @@
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="همـ">
-      <span class="logo-blob">هم</span>
       <span class="wm" aria-hidden="true">
         <span data-lang="fa" class="wm-base">همـ</span><span data-lang="en" class="wm-base">Ham</span>
-        <span class="wm-suf" data-rot><span data-lang="fa" class="on">ـتراز</span><span data-lang="fa">ـراز</span><span data-lang="fa">ـدست</span><span data-lang="en" class="on">taraz</span><span data-lang="en">raz</span><span data-lang="en">dast</span></span>
+        <span class="wm-suf" data-rot><span data-lang="fa" class="on">تراز</span><span data-lang="fa">راز</span><span data-lang="fa">دست</span><span data-lang="en" class="on">taraz</span><span data-lang="en">raz</span><span data-lang="en">dast</span></span>
       </span>
     </a>
     <nav class="nav" aria-label="main">
@@ -381,13 +386,13 @@
     <div class="hero-copy">
       <span class="chip"><span data-lang="fa">مجموعه کسب‌وکار هوشمند همـ</span><span data-lang="en">Ham — AI Business Suite · mmd30na.cloud</span></span>
       <div class="wm-line">
-        <span class="wm" aria-hidden="true"><span data-lang="fa">همـ</span><span data-lang="en">Ham</span><span class="wm-suf" data-rot><span data-lang="fa" class="on">ـتراز</span><span data-lang="fa">ـراز</span><span data-lang="fa">ـدست</span><span data-lang="en" class="on">taraz</span><span data-lang="en">raz</span><span data-lang="en">dast</span></span></span>
+        <span class="wm" aria-hidden="true"><span data-lang="fa" class="wm-base">همـ</span><span data-lang="en" class="wm-base">Ham</span><span class="wm-suf" data-rot><span data-lang="fa" class="on">تراز</span><span data-lang="fa">راز</span><span data-lang="fa">دست</span><span data-lang="en" class="on">taraz</span><span data-lang="en">raz</span><span data-lang="en">dast</span></span></span>
         <span class="tagline" data-rot><span data-lang="fa" class="on">همتراز؛ سیستم حسابداری هماهنگ با کسب‌وکار شما</span><span data-lang="fa">همراز؛ گزارش محرمانهٔ عملکرد، فقط برای مدیر</span><span data-lang="fa">همدست؛ منشی هوشمندی که مشتری را تا پرداخت همراهی می‌کند</span><span data-lang="en" class="on">Hamtaraz — accounting in sync with your business</span><span data-lang="en">Hamraz — confidential performance reports, owner only</span><span data-lang="en">Hamdast — an AI secretary that walks customers to payment</span></span>
       </div>
       <h1><span data-lang="fa">یک پلتفرم یکپارچهٔ هوش مصنوعی برای حسابداری ابری، گزارش‌های مدیریتی و فروش محاوره‌ای</span><span data-lang="en">One Unified AI Business Suite for Cloud Accounting, Owner BI, and Conversational Sales</span></h1>
       <p class="hero-sub"><span data-lang="fa">«همـ» گفت‌وگوهای فروش با مشتری را مستقیماً به دفاتر حسابداری استاندارد و گزارش‌های محرمانهٔ مدیریتی متصل می‌کند؛ طراحی‌شده بر پایهٔ استانداردهای مالی خاورمیانه و پشتیبانی بومی از زبان‌های راست‌به‌چپ.</span><span data-lang="en">Ham connects front-office customer conversations directly to your back-office general ledger and executive reporting—built natively for Middle-East accounting workflows and Persian/Arabic RTL operations.</span></p>
       <div class="ctas">
-        <a class="btn btn-primary" href="mailto:sina@mmd30na.cloud?subject=Ham%20Pilot%20Access"><svg class="arr" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0l6-6m-6 6l6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="fa">درخواست دسترسی آزمایشی (پایلوت)</span><span data-lang="en">Request Pilot Access</span></a>
+        <a class="btn btn-primary" href="mailto:sina@mmd30na.cloud?subject=Ham%20Pilot%20Access"><span data-lang="fa">درخواست دسترسی آزمایشی (پایلوت)</span><span data-lang="en">Request Pilot Access</span></a>
         <a class="btn btn-secondary" href="#modules"><span data-lang="fa">بررسی سه ماژول یکپارچه</span><span data-lang="en">Explore the 3 Modules</span></a>
       </div>
       <p class="micro"><span data-lang="fa">همتراز · همراز · همدست — سه ماژول روی یک هستهٔ دادهٔ مشترک</span><span data-lang="en">Hamtaraz · Hamraz · Hamdast — three modules on one shared data layer</span></p>
@@ -536,7 +541,7 @@
 <footer>
   <div class="wrap">
     <div class="ftop">
-      <div class="fbrand"><span class="wm"><span data-lang="fa">همـ</span><span data-lang="en">Ham</span><span class="wm-suf" data-rot><span data-lang="fa" class="on">ـدست</span><span data-lang="fa">ـتراز</span><span data-lang="fa">ـراز</span><span data-lang="en" class="on">dast</span><span data-lang="en">taraz</span><span data-lang="en">raz</span></span></span><p><span data-lang="fa">مجموعه کسب‌وکار هوشمند همـ — همتراز، همراز، همدست</span><span data-lang="en">Ham — AI Business Suite: Hamtaraz, Hamraz, Hamdast</span></p></div>
+      <div class="fbrand"><span class="wm"><span data-lang="fa" class="wm-base">همـ</span><span data-lang="en" class="wm-base">Ham</span></span><p><span data-lang="fa">مجموعه کسب‌وکار هوشمند همـ — همتراز، همراز، همدست</span><span data-lang="en">Ham — AI Business Suite: Hamtaraz, Hamraz, Hamdast</span></p></div>
       <div class="fcols">
         <div class="fcol"><b><span data-lang="fa">ماژول‌ها</span><span data-lang="en">Modules</span></b><a href="#modules"><span data-lang="fa">همتراز</span><span data-lang="en">Hamtaraz</span></a><a href="#modules"><span data-lang="fa">همراز</span><span data-lang="en">Hamraz</span></a><a href="#modules"><span data-lang="fa">همدست</span><span data-lang="en">Hamdast</span></a></div>
         <div class="fcol"><b><span data-lang="fa">همـ</span><span data-lang="en">Ham</span></b><a href="#ai"><span data-lang="fa">معماری هوش مصنوعی</span><span data-lang="en">AI Architecture</span></a><a href="#traction"><span data-lang="fa">اجرای عملیاتی</span><span data-lang="en">Traction</span></a><a href="#pricing"><span data-lang="fa">تعرفه‌ها</span><span data-lang="en">Pricing</span></a><a href="#founder"><span data-lang="fa">بنیان‌گذار</span><span data-lang="en">Founder</span></a></div>
@@ -557,7 +562,7 @@
 
   // rotating wordmark suffix + taglines (each lang group rotates independently)
   var rots=[].slice.call(document.querySelectorAll('[data-rot]'));
-  if(!reduce){var k=0;setInterval(function(){k++;rots.forEach(function(r){['fa','en'].forEach(function(l){var items=[].slice.call(r.querySelectorAll(':scope > [data-lang="'+l+'"]'));if(!items.length)return;var cur=items.findIndex(function(x){return x.classList.contains('on')});var nx=(cur+1)%items.length;items.forEach(function(x){x.classList.remove('out')});if(cur>-1){items[cur].classList.remove('on');items[cur].classList.add('out')}items[nx].classList.add('on');setTimeout(function(){items.forEach(function(x,i){if(i!==nx)x.classList.remove('out')})},500)})})},1800)}
+  if(!reduce){var k=0;setInterval(function(){k++;rots.forEach(function(r){['fa','en'].forEach(function(l){var items=[].slice.call(r.querySelectorAll(':scope > [data-lang="'+l+'"]'));if(!items.length)return;var cur=items.findIndex(function(x){return x.classList.contains('on')});var nx=(cur+1)%items.length;items.forEach(function(x){x.classList.remove('out')});if(cur>-1){items[cur].classList.remove('on');items[cur].classList.add('out')}items[nx].classList.add('on');setTimeout(function(){items.forEach(function(x,i){if(i!==nx)x.classList.remove('out')})},500)})})},3200)}
 
   // hero chat sequence
   var seq=[].slice.call(document.querySelectorAll('#thread [data-seq]'));

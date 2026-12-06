@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
-import html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 def L(fa, en, tag='span', cls=''):
     c = f' class="{cls}"' if cls else ''
     return f'<{tag}{c} data-lang="fa">{fa}</{tag}><{tag}{c} data-lang="en">{en}</{tag}>'
@@ -93,12 +95,12 @@ mq_one = ''.join(f'<span class="mq-item">{L(a,b)}</span><span class="mq-spark {c
 stats = [('۳','3','ماژول یکپارچه','integrated modules'),('۱','1','هستهٔ دادهٔ مشترک','shared data layer'),('۳','3','لایهٔ مسیریابی هوش مصنوعی','AI routing tiers'),('۲۴','24','ساعته پاسخ‌گویی همدست','hour Hamdast responses')]
 stat_html = ''.join(f'<div class="stat reveal"><b class="num" data-fa="{a}" data-en="{b}">{L(a,b)}</b><span>{L(c,d)}</span></div>' for a,b,c,d in stats)
 
-tpl = open('/workspace/hamsite/template.html', encoding='utf-8').read()
+tpl = (ROOT / 'src' / 'template.html').read_text(encoding='utf-8')
 out = (tpl.replace('{{MODULES}}', mod_html).replace('{{PIPE}}', pipe).replace('{{TIERS}}', tier_html).replace('{{ROAD}}', road_html)
        .replace('{{PLANS}}', plan_html).replace('{{MARQ}}', mq_one + mq_one).replace('{{STATS}}', stat_html)
        .replace('{{ARROW}}', ARROW).replace('{{SPARK}}', SPARK).replace('{{CHECK}}', CHECK).replace('{{MAIL}}', MAIL))
 import re
 out = re.sub(r'\{\{L:(.*?)\|(.*?)\}\}', lambda m: L(m.group(1), m.group(2)), out, flags=re.S)
 assert '{{' not in out, out[out.find('{{')-50:out.find('{{')+80]
-open('/workspace/hamsite/dist/index.html', 'w', encoding='utf-8').write(out)
+(ROOT / 'index.html').write_text(out, encoding='utf-8')
 print(len(out))
